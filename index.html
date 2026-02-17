@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trò Chơi Toán Học</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .instruction {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .question {
+            font-size: 36px;
+            font-weight: bold;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 24px;
+            text-align: center;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .answer-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .answer-input.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .answer-input.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .success-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .success-screen.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .trophy {
+            font-size: 100px;
+            margin-bottom: 20px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .success-title {
+            color: #28a745;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .password-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .password-label {
+            font-size: 18px;
+            color: #d35400;
+            margin-bottom: 10px;
+        }
+
+        .password-text {
+            font-size: 36px;
+            font-weight: bold;
+            color: #c0392b;
+            letter-spacing: 3px;
+            margin: 15px 0;
+        }
+
+        .countdown {
+            font-size: 16px;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        .score-display {
+            text-align: center;
+            color: #667eea;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ní phải làm 3 câu toán để lấy mk xem mới đi he</h1>
+        <p class="instruction">Trả lời đúng 3 câu hỏi để nhận mật khẩu!</p>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="score-display" id="scoreDisplay">Câu hỏi: 1/3</div>
+
+        <div id="quizContainer">
+            <div class="question-container">
+                <div class="question-number" id="questionNumber">Câu hỏi 1</div>
+                <div class="question" id="question"></div>
+                <input type="number" class="answer-input" id="answerInput" placeholder="Nhập đáp án">
+            </div>
+
+            <button class="submit-btn" id="submitBtn" onclick="checkAnswer()">Kiểm Tra</button>
+
+            <div class="feedback" id="feedback"></div>
+        </div>
+
+        <div class="success-screen" id="successScreen">
+            <div class="trophy">🏆</div>
+            <h2 class="success-title">Xuất Sắc!</h2>
+            <p style="color: #666; font-size: 18px; margin-bottom: 20px;">
+                Ní đã trả lời đúng cả 3 câu hỏi!
+            </p>
+
+            <div class="password-box">
+                <div class="password-label">🔑 Mật Khẩu Của Bạn để mở khóa xem ảnh:</div>
+                <div class="password-text">2812</div>
+            </div>
+
+            <div class="countdown" id="countdown"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestion = 0;
+        let correctAnswers = 0;
+        let questions = [];
+        let userAnswers = [];
+
+        // Generate random math questions
+        function generateQuestions() {
+            questions = [];
+            for (let i = 0; i < 3; i++) {
+                const num1 = Math.floor(Math.random() * 50) + 10; // 10-59
+                const num2 = Math.floor(Math.random() * 50) + 10; // 10-59
+                const operation = Math.random() < 0.5 ? '+' : '-';
+                
+                let question, answer;
+                if (operation === '+') {
+                    question = `${num1} + ${num2}`;
+                    answer = num1 + num2;
+                } else {
+                    // Make sure result is positive
+                    const larger = Math.max(num1, num2);
+                    const smaller = Math.min(num1, num2);
+                    question = `${larger} - ${smaller}`;
+                    answer = larger - smaller;
+                }
+
+                questions.push({ question, answer });
+            }
+        }
+
+        function displayQuestion() {
+            const questionData = questions[currentQuestion];
+            document.getElementById('question').textContent = questionData.question + ' = ?';
+            document.getElementById('questionNumber').textContent = `Câu hỏi ${currentQuestion + 1}`;
+            document.getElementById('scoreDisplay').textContent = `Câu hỏi: ${currentQuestion + 1}/3`;
+            document.getElementById('answerInput').value = '';
+            document.getElementById('answerInput').className = 'answer-input';
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('answerInput').focus();
+            
+            // Update progress bar
+            const progress = (currentQuestion / 3) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function checkAnswer() {
+            const userAnswer = parseInt(document.getElementById('answerInput').value);
+            const correctAnswer = questions[currentQuestion].answer;
+            const feedback = document.getElementById('feedback');
+            const answerInput = document.getElementById('answerInput');
+
+            if (isNaN(userAnswer)) {
+                feedback.textContent = '⚠️ Vui lòng nhập một số!';
+                feedback.className = 'feedback incorrect show';
+                return;
+            }
+
+            if (userAnswer === correctAnswer) {
+                // Correct answer
+                correctAnswers++;
+                answerInput.className = 'answer-input correct';
+                feedback.textContent = '✅ Chính xác! Tuyệt vời!';
+                feedback.className = 'feedback correct show';
+
+                // Move to next question or show success
+                setTimeout(() => {
+                    currentQuestion++;
+                    if (currentQuestion < 3) {
+                        displayQuestion();
+                    } else {
+                        showSuccess();
+                    }
+                }, 1500);
+            } else {
+                // Wrong answer
+                answerInput.className = 'answer-input incorrect';
+                feedback.textContent = `❌ Sai rồi! Đáp án đúng là ${correctAnswer}`;
+                feedback.className = 'feedback incorrect show';
+
+                // Move to next question after delay
+                setTimeout(() => {
+                    currentQuestion++;
+                    if (currentQuestion < 3) {
+                        displayQuestion();
+                    } else {
+                        showSuccess();
+                    }
+                }, 2000);
+            }
+
+            // Disable submit button temporarily
+            document.getElementById('submitBtn').disabled = true;
+            setTimeout(() => {
+                document.getElementById('submitBtn').disabled = false;
+            }, 1500);
+        }
+
+        function showSuccess() {
+            // Update progress to 100%
+            document.getElementById('progressFill').style.width = '100%';
+
+            // Only show success if all answers are correct
+            if (correctAnswers === 3) {
+                document.getElementById('quizContainer').style.display = 'none';
+                document.getElementById('scoreDisplay').style.display = 'none';
+                document.getElementById('successScreen').classList.add('show');
+
+                // Countdown and redirect
+                let countdown = 5;
+                const countdownElement = document.getElementById('countdown');
+                countdownElement.textContent = `Chuyển trang sau ${countdown} giây...`;
+
+                const interval = setInterval(() => {
+                    countdown--;
+                    if (countdown > 0) {
+                        countdownElement.textContent = `Chuyển trang sau ${countdown} giây...`;
+                    } else {
+                        clearInterval(interval);
+                        window.location.href = 'index1.html';
+                    }
+                }, 1000);
+            } else {
+                // Show retry message
+                document.getElementById('quizContainer').innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <div style="font-size: 80px; margin-bottom: 20px;">😢</div>
+                        <h2 style="color: #dc3545; margin-bottom: 15px;">Chưa Đạt!</h2>
+                        <p style="color: #666; font-size: 18px; margin-bottom: 30px;">
+                            Bạn trả lời đúng ${correctAnswers}/3 câu.<br>
+                            Cần trả lời đúng cả 3 câu để nhận mật khẩu.
+                        </p>
+                        <button class="submit-btn" onclick="location.reload()">🔄 Thử Lại</button>
+                    </div>
+                `;
+            }
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('answerInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+
+        // Initialize game
+        generateQuestions();
+        displayQuestion();
+    </script>
+</body>
+</html>

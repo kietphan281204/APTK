@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bí mật</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Cho phép cuộn nếu ảnh quá cao, căn giữa ngang, hiển thị toàn ảnh */
+    body{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+      padding:40px 0;
+      min-height:100vh;
+      margin:0;
+      background:#111;
+      color:#fff;
+      font-family:'Playfair Display',Arial,Helvetica,sans-serif;
+      overflow:auto;
+    }
+    .card{width:100%;max-width:900px;padding:20px;text-align:center;box-sizing:border-box}
+    /* Hạn chế tải ảnh: không kéo thả, không chọn, không gọi menu khi giữ lâu (điện thoại) */
+    .card img{
+      display:block;margin:10px auto;max-width:90vw;max-height:calc(100vh - 200px);height:auto;
+      border-radius:8px;border:4px solid #fff;
+      -webkit-user-select:none;user-select:none;
+      -webkit-touch-callout:none;
+      pointer-events:none; /* Tránh long-press "Lưu ảnh" trên mobile - ảnh chỉ xem, không mở tab */
+    }
+    .img-wrap{position:relative;display:inline-block;margin:10px auto;max-width:90vw;}
+    .img-wrap img{pointer-events:none;}
+    a.button{display:inline-block;margin-top:16px;padding:10px 18px;background:#ffd700;color:#111;border-radius:8px;text-decoration:none;font-weight:bold}
+
+    /* Khối form lì xì - gửi qua Formspree (Gmail) */
+    #lixi-section{
+      width:100%;
+      max-width:600px;
+      margin:40px auto 60px;
+      padding:30px 24px;
+      background:linear-gradient(135deg,#1a1a2e,#16213e);
+      border-radius:20px;
+      border:2px solid #FFD700;
+      box-shadow:0 8px 24px rgba(255,215,0,0.2);
+    }
+    #lixi-section h2{
+      font-family:'Dancing Script',cursive;
+      font-size:2.2rem;
+      color:#FFD700;
+      margin:0 0 24px;
+      text-shadow:2px 2px 4px rgba(0,0,0,0.5);
+    }
+    .input-container{display:flex;flex-direction:column;gap:20px;}
+    .input-wrapper{display:flex;flex-direction:column;gap:8px;text-align:left;}
+    .input-wrapper label{
+      font-size:1.05rem;
+      color:#FFD700;
+      font-weight:bold;
+    }
+    .input-wrapper input,.input-wrapper textarea{
+      padding:12px 16px;
+      font-size:1rem;
+      border:2px solid #FFD700;
+      border-radius:12px;
+      background:rgba(255,255,255,0.95);
+      color:#1a1a2e;
+      outline:none;
+      font-family:'Playfair Display',serif;
+      transition:all 0.3s;
+    }
+    .input-wrapper textarea{min-height:100px;resize:vertical;}
+    .input-wrapper input:focus,.input-wrapper textarea:focus{
+      box-shadow:0 0 12px rgba(255,215,0,0.5);
+      border-color:#FFA500;
+    }
+    .send-btn{
+      margin-top:8px;
+      padding:14px 40px;
+      font-size:1.2rem;
+      background:linear-gradient(135deg,#FFD700,#FFA500);
+      color:#1a1a2e;
+      border:2px solid #FFD700;
+      border-radius:20px;
+      cursor:pointer;
+      font-weight:bold;
+      font-family:'Dancing Script',cursive;
+      transition:all 0.3s;
+      box-shadow:0 4px 15px rgba(255,215,0,0.4);
+    }
+    .send-btn:hover{
+      background:linear-gradient(135deg,#fff,#FFD700);
+      transform:scale(1.03);
+      box-shadow:0 6px 20px rgba(255,215,0,0.6);
+    }
+    .send-btn:disabled{opacity:0.7;cursor:not-allowed;transform:none;}
+    .form-status{font-size:0.95rem;margin-top:12px;text-align:center;min-height:1.4em;}
+    .form-status.success{color:#7fff7f;}
+    .form-status.error{color:#ff7f7f;}
+    @media (max-width:768px){
+      #lixi-section{margin:24px 16px 40px;padding:20px 16px;}
+      #lixi-section h2{font-size:1.7rem;}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card-images">
+    <h1>huhu</h1>
+    <p>sợ dữ ta chán ghê biết hồi tối đừng cho ní ước cho rồi nhìn náo xấu ìn mắt kễ quá tr</p>
+    <div class="img-wrap"><img src="image.png" alt="Ảnh Lì Xì" draggable="false"></div>
+    <div class="img-wrap"><img src="image1.png" alt="Ảnh Lì Xì" draggable="false"></div>
+    <div class="img-wrap"><img src="image2.png" alt="Ảnh Lì Xì" draggable="false"></div>
+    <div class="img-wrap"><img src="image3.png" alt="Ảnh Lì Xì" draggable="false"></div>
+    <div class="img-wrap"><img src="image4.png" alt="Ảnh Lì Xì" draggable="false"></div>
+    <div class="img-wrap"><img src="image5.png" alt="Ảnh Lì Xì" draggable="false"></div>
+  </div>
+
+  <!-- Hộp thoại nhập nội dung và gửi về Gmail (Formspree) -->
+  <section id="lixi-section">
+    <h2>chắc chuẩn bị chê tôi rồi chứ gì nữa hời huhuhu,tôi ko biết chụp sao hết chụp đại vậy đi ko chuẩn bị gì cả </h2>
+    <form id="lixi-form" class="input-container">
+   
+      <div class="input-wrapper">
+        <label for="input2">chê hay kken nói 1 tiếng đi</label>
+        <textarea id="input2" name="ngan_chuc_chê_khen" placeholder="Nhập nội dung của bạn..."></textarea>
+      </div>
+      <button type="submit" id="send-btn" class="send-btn">Gửi</button>
+      <p id="form-status" class="form-status"></p>
+    </form>
+  </section>
+
+  <script>
+    // === Bảo vệ ảnh: chặn menu chuột phải và kéo thả (không chặn được chụp màn hình trên web) ===
+    document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+    document.querySelectorAll('.card img').forEach(function(img){
+      img.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+      img.addEventListener('dragstart', function(e){ e.preventDefault(); });
+    });
+
+    const FORMSPREE_FORM_ID = 'xrepvazp';
+    const form = document.getElementById('lixi-form');
+    const formStatus = document.getElementById('form-status');
+    const sendBtn = document.getElementById('send-btn');
+
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      formStatus.textContent = '';
+      formStatus.className = 'form-status';
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Đang gửi...';
+      try {
+        const res = await fetch('https://formspree.io/f/' + FORMSPREE_FORM_ID, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && (data.ok !== false)) {
+          formStatus.textContent = 'Đã gửi! Bạn sẽ nhận email tại kietphan28122004@gmail.com.';
+          formStatus.className = 'form-status success';
+          form.reset();
+        } else {
+          formStatus.textContent = 'Gửi thất bại. Kiểm tra Form ID hoặc thử lại.';
+          formStatus.className = 'form-status error';
+        }
+      } catch (err) {
+        formStatus.textContent = 'Lỗi kết nối. Kiểm tra Formspree Form ID và thử lại.';
+        formStatus.className = 'form-status error';
+      }
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Gửi';
+    });
+  </script>
+</body>
+</html>
